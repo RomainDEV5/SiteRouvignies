@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Site officiel de la Mairie de Rouvignies (59220) — Commune du Nord, Hauts-de-France. Actualités, services municipaux, démarches administratives.">
+<title>Mairie de Rouvignies — Site officiel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/global.css">
+<link rel="icon" type="image/png" href="image/logo R.png">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<div class="tricolore-bar"></div>
+
+<header>
+  <div class="header-top">
+    <div class="header-logos">
+      <img src="image/logo.png" alt="Blason de Rouvignies" class="logo" width="100" height="100">
+    </div>
+    <div class="header-brand">
+      <h1>Mairie de Rouvignies</h1>
+      <p class="subtitle">33 Route Nationale, 59220 Rouvignies &nbsp;·&nbsp; <a href="tel:0327442829">03 27 44 28 29</a> &nbsp;·&nbsp; <a href="mailto:mairie.rouvignies@orange.fr">mairie.rouvignies@orange.fr</a></p>
+    </div>
+    <div class="header-logos">
+      <img src="image/logo.png" alt="Blason de Rouvignies" class="logo" width="100" height="100">
+    </div>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav aria-label="Navigation principale">
+    <ul class="main-nav">
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="pages/festivites.html">Festivités</a></li>
+      <li><a href="pages/travaux.html">Travaux</a></li>
+      <li><a href="pages/mediatheque.html">Médiathèque</a></li>
+      <li><a href="pages/jeunes-seniors.html">Jeunes / Seniors</a></li>
+      <li class="dropdown">
+        <a href="pages/la-commune.html">La Commune ▾</a>
+        <ul class="submenu">
+          <li><a href="pages/histoire.html">Histoire</a></li>
+          <li><a href="pages/equipe.html">Équipe municipale</a></li>
+          <li><a href="pages/urbanisme.html">Urbanisme</a></li>
+          <li><a href="pages/projets.html">Projets en cours</a></li>
+          <li><a href="pages/cimetiere.html">Cimetière</a></li>
+          <li><a href="pages/salle-des-fetes.html">Salle des fêtes</a></li>
+        </ul>
+      </li>
+      <li><a href="pages/infos-diverses.html">Infos diverses</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── HERO SLIDESHOW ── -->
+<section class="hero" aria-label="Diaporama">
+  <div class="hero-accent"></div>
+  <img src="image/slide1.jpg"  alt="Vue de Rouvignies" class="slide active">
+  <img src="image/slide4.jpg"  alt="La commune de Rouvignies" class="slide">
+  <img src="image/Slide6.jpg"  alt="Équipements municipaux" class="slide">
+  <img src="image/Slide7.jpg"  alt="Vie locale à Rouvignies" class="slide">
+  <img src="image/slide8.jpg"  alt="Rouvignies, cadre de vie" class="slide">
+
+  <div class="hero-content">
+    <span class="hero-tag">Commune du Nord — 59220</span>
+    <h2>Bienvenue à<br>Rouvignies</h2>
+    <p>Une commune dynamique aux portes de Valenciennes, engagée pour le bien-vivre de ses habitants.</p>
+    <a href="pages/la-commune.html" class="hero-btn">Découvrir la commune →</a>
+  </div>
+
+  <button class="slide-prev" onclick="changeSlide(-1)" aria-label="Diapositive précédente">&#8249;</button>
+  <button class="slide-next" onclick="changeSlide(1)"  aria-label="Diapositive suivante">&#8250;</button>
+  <div class="dots" role="tablist">
+    <button class="dot active" onclick="currentSlide(1)" aria-label="Diapositive 1" role="tab"></button>
+    <button class="dot"        onclick="currentSlide(2)" aria-label="Diapositive 2" role="tab"></button>
+    <button class="dot"        onclick="currentSlide(3)" aria-label="Diapositive 3" role="tab"></button>
+    <button class="dot"        onclick="currentSlide(4)" aria-label="Diapositive 4" role="tab"></button>
+    <button class="dot"        onclick="currentSlide(5)" aria-label="Diapositive 5" role="tab"></button>
+  </div>
+</section>
+
+<!-- ── CHIFFRES CLÉS ── -->
+<div class="stats-band" aria-label="Chiffres clés">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">2 500</div>
+      <div class="stat-label">Habitants</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4,5</div>
+      <div class="stat-label">km² de superficie</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Défibrillateurs</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Médiathèque</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ACTUALITÉS ── -->
+<section class="actualites-section">
+  <div class="container">
+    <h2 class="section-title">Dernières actualités</h2>
+    <div class="section-divider"></div>
+    <div class="actualites-grid">
+
+      <article class="actu-card fade-up fade-up-1">
+        <div class="actu-placeholder">🏗️</div>
+        <div class="actu-body">
+          <p class="actu-date">Juillet 2025</p>
+          <h3>Travaux de voirie — Rue du Moulin</h3>
+          <p>Des travaux de réfection de chaussée débutent en juillet sur la rue du Moulin. Des déviations sont mises en place. Merci de votre compréhension.</p>
+          <a href="pages/travaux.html" class="btn-lire">Lire la suite →</a>
+        </div>
+      </article>
+
+      <article class="actu-card fade-up fade-up-2">
+        <div class="actu-placeholder">🎊</div>
+        <div class="actu-body">
+          <p class="actu-date">Juin 2025</p>
+          <h3>Fête nationale — Programme du 14 juillet</h3>
+          <p>Découvrez le programme complet des festivités du 14 juillet 2025 : retraite aux flambeaux, concert et feu d'artifice. Tous les détails en mairie.</p>
+          <a href="pages/festivites.html" class="btn-lire">Lire la suite →</a>
+        </div>
+      </article>
+
+      <article class="actu-card fade-up fade-up-3">
+        <div class="actu-placeholder">📱</div>
+        <div class="actu-body">
+          <p class="actu-date">Mai 2025</p>
+          <h3>PanneauPocket — Inscrivez-vous !</h3>
+          <p>La mairie vous invite à vous inscrire sur l'application PanneauPocket pour recevoir en temps réel toutes les informations officielles de la commune.</p>
+          <a href="pages/infos-diverses.html" class="btn-lire">Lire la suite →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<main class="main-content">
+  <section class="services-section">
+    <div class="container">
+      <h2 class="section-title">La commune à votre service</h2>
+      <div class="section-divider"></div>
+
+      <div class="srv-grid">
+
+        <article class="srv-card">
+          <div class="srv-card-img">
+            <img src="image/DJI_0050.jpg" alt="Cimetière de Rouvignies">
+          </div>
+          <div class="srv-card-body">
+            <h3>Le Cimetière communal</h3>
+            <p>Entretenu avec soin, ouvert toute l'année. Concessions disponibles en mairie.</p>
+            <ul class="srv-card-list">
+              <li>Concessions temporaires &amp; perpétuelles</li>
+              <li>Été 8h–20h · Hiver 8h–18h</li>
+            </ul>
+            <a href="pages/cimetiere.html" class="srv-card-btn">En savoir plus →</a>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-card-img">
+            <img src="image/tri.jpg" alt="Tri sélectif">
+          </div>
+          <div class="srv-card-body">
+            <h3>Tri &amp; Environnement</h3>
+            <p>Zéro phytosanitaire depuis 2020, éclairage modernisé, tri sélectif actif.</p>
+            <ul class="srv-card-list">
+              <li>Bac jaune — emballages &amp; papiers</li>
+              <li>Bac gris — ordures résiduelles</li>
+            </ul>
+            <a href="pages/infos-diverses.html" class="srv-card-btn">Informations →</a>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-card-img">
+            <img src="image/espace_festif1.jpg" alt="Salle des fêtes">
+          </div>
+          <div class="srv-card-body">
+            <h3>L'Espace Festif</h3>
+            <p>Salle modulable jusqu'à 200 personnes. Cuisine pro, scène, son et lumière.</p>
+            <ul class="srv-card-list">
+              <li>200 personnes · cuisine pro</li>
+              <li>Tarifs préférentiels habitants</li>
+            </ul>
+            <a href="pages/salle-des-fetes.html" class="srv-card-btn">Réserver →</a>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-card-img">
+            <img src="image/seniors.jpg" alt="Médiathèque">
+          </div>
+          <div class="srv-card-body">
+            <h3>La Médiathèque</h3>
+            <p>8 000 ouvrages, internet gratuit, ateliers pour tous. Inscription gratuite.</p>
+            <ul class="srv-card-list">
+              <li>Mar · Mer · Ven · Sam</li>
+              <li>03 27 44 69 13</li>
+            </ul>
+            <a href="pages/mediatheque.html" class="srv-card-btn">Découvrir →</a>
+          </div>
+        </article>
+
+        <article class="srv-card srv-card--urgence">
+          <div class="srv-card-img">
+            <img src="image/defibrillateur.jpg" alt="Défibrillateur">
+          </div>
+          <div class="srv-card-body">
+            <h3>Défibrillateurs publics</h3>
+            <p>3 appareils accessibles 24h/24 sur la commune. Chaque seconde compte.</p>
+            <ul class="srv-card-list">
+              <li>Mairie · Espace Festif · Salle sport</li>
+              <li class="srv-urg-num">15 · 18 · 112</li>
+            </ul>
+            <a href="http://sauvlife.fr" target="_blank" rel="noopener" class="srv-card-btn">Localiser →</a>
+          </div>
+        </article>
+
+         <article class="srv-card srv-card--urgence">
+          <div class="srv-card-img">
+          </div>
+          <div class="srv-card-body">
+            <h3>EN COURS ...</h3>
+            <p>3 appareils accessibles 24h/24 sur la commune. Chaque seconde compte.</p>
+            <ul class="srv-card-list">
+              <li>Mairie · Espace Festif · Salle sport</li>
+              <li class="srv-urg-num">15 · 18 · 112</li>
+            </ul>
+            <a href="#" target="_blank" rel="noopener" class="srv-card-btn">Prochainement →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── PANNEAU POCKET ── -->
+<section class="pocket-section">
+  <div class="container">
+    <div class="pocket-grid">
+      <div class="pocket-mockup">
+        <img src="image/mockup.4b1f03fc.png" alt="Application PanneauPocket" loading="lazy">
+      </div>
+      <div class="pocket-txt">
+        <span class="bloc-label">Application mobile</span>
+        <h2>Restez informé avec PanneauPocket</h2>
+        <p>Téléchargez l'application gratuite et recevez en temps réel toutes les informations officielles de la Mairie de Rouvignies : alertes, travaux, événements, fermetures...</p>
+        <p>Simple, rapide, gratuit — disponible sur tous les smartphones.</p>
+        <div class="app-badges">
+          <a href="https://itunes.apple.com/fr/app/panneaupocket/id1143507069" target="_blank" rel="noopener" aria-label="Télécharger sur l'App Store">
+            <img src="image/Logo-app-store.png" alt="App Store" loading="lazy">
+          </a>
+          <a href="http://opn.to/a/26u45" target="_blank" rel="noopener" aria-label="Télécharger sur Google Play">
+            <img src="image/logo-google-play.png" alt="Google Play" loading="lazy">
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Télécharger sur AppGallery">
+            <img src="image/logo-appGallery.png" alt="AppGallery" loading="lazy">
+          </a>
+        </div>
+        <div class="qr-row">
+          <img src="image/Unitag_QRCode_2vers_Apple.png" alt="QR Code Apple" loading="lazy">
+          <img src="image/Unitag_QRCode_vers_google.png" alt="QR Code Google" loading="lazy">
+        </div>
+        <a href="https://app.panneaupocket.com/ville/2024509605" target="_blank" rel="noopener" class="btn-primary">
+          Voir les alertes officielles →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONSEIL MUNICIPAL ── -->
+
+<section class="conseil-section">
+  <div class="container">
+    <span class="section-label">Gouvernance</span>
+    <h2 class="section-title">Conseil Municipal 2020–2026</h2>
+    <div class="section-divider"></div>
+
+    <!-- GRILLE CONSEIL MUNICIPAL -->
+
+    <div class="conseil-grid-photo">
+      <div class="conseil-photo-card">
+        <img src="image/michel.jpg" alt="Le Maire de Rouvignies" loading="lazy">
+        <div class="conseil-photo-body"><p>Le Maire</p></div>
+      </div>
+      <div class="conseil-photo-card">
+        <img src="image/bureau.jpg" alt="Bureau municipal de Rouvignies" loading="lazy">
+        <div class="conseil-photo-body"><p>Bureau Municipal</p></div>
+      </div>
+      <div class="conseil-photo-card">
+        <img src="image/conseills.jpg" alt="Conseillers municipaux de Rouvignies" loading="lazy">
+        <div class="conseil-photo-body"><p>Conseillers Municipaux</p></div>
+      </div>
+    </div>
+
+ 
+
+
+
+
+    <p style="margin-top:20px;font-size:13px;color:var(--sub);font-weight:300;text-align:center">
+      Les séances du Conseil Municipal sont publiques. Elles se tiennent le premier lundi de chaque trimestre à 19h en mairie.
+      <a href="pages/equipe.html" class="btn-link" style="display:inline-flex;margin-left:12px">Voir l'équipe complète →</a>
+    </p>
+  </div>
+</section>
+
+
+
+<!-- ── FOOTER ── -->
+
+
+<footer>
+  <div class="footer-top-stripe"></div>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>Mairie de Rouvignies</h3>
+      <p>33 Route Nationale<br>59220 Rouvignies</p>
+      <p><a href="tel:0327442829">03 27 44 28 29</a></p>
+      <p><a href="mailto:mairie.rouvignies@orange.fr">mairie.rouvignies@orange.fr</a></p>
+    </div>
+    <div class="footer-col">
+      <h3>Horaires d'ouverture</h3>
+      <p>Lun – Ven : 9h–12h / 14h–17h</p>
+      <p>Samedi : 9h – 12h</p>
+      <p>Dimanche : fermé</p>
+    </div>
+    <div class="footer-col">
+      <h3>Nous suivre</h3>
+      <p><a href="mailto:mairie.rouvignies@orange.fr">mairie.rouvignies@orange.fr</a></p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Twitter / X">𝕏</a>
+        <a href="#" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Navigation</h3>
+      <p><a href="pages/festivites.html">Festivités</a></p>
+      <p><a href="pages/travaux.html">Travaux</a></p>
+      <p><a href="pages/mediatheque.html">Médiathèque</a></p>
+      <p><a href="pages/infos-diverses.html">Infos diverses</a></p>
+      <p><a href="pages/contact.html">Contact</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Mairie de Rouvignies — Tous droits réservés.</p>
+    <p><a href="pages/contact.html">Nous contacter</a></p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

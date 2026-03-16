@@ -1,0 +1,6 @@
+/* contact.css — Contact
+   Spécifique : formulaire pleine hauteur */
+
+.contact-form textarea {
+  min-height: 160px;
+}

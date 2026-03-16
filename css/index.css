@@ -1,0 +1,288 @@
+/* ================================================================
+   INDEX.CSS — Page d'accueil — Mairie de Rouvignies
+   ================================================================
+   SOMMAIRE :
+   1. HERO SLIDESHOW ........ grand diaporama en haut
+   2. CHIFFRES CLÉS ......... bande stats (2500 habitants, etc.)
+   3. ACTUALITÉS ............ 3 cartes d'actualité
+   4. SERVICES .............. grille de 5 cards services
+   5. PANNEAU POCKET ........ section application mobile
+   6. CONSEIL MUNICIPAL ..... titre + pyramide + tableau
+   7. PYRAMIDE .............. les 3 niveaux visuels
+   8. RESPONSIVE ............ mobile et tablette
+================================================================ */
+
+
+/* ================================================================
+   1. HERO SLIDESHOW
+   → "height: 580px" pour changer la hauteur du diaporama
+================================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 580px;           /* ← HAUTEUR DU SLIDESHOW */
+  overflow: hidden;
+  background: var(--marine);
+}
+.slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center center;
+  opacity: 0; transition: opacity 1s ease; pointer-events: none;
+}
+.slide.active { opacity: 1; pointer-events: auto; z-index: 1; }
+.hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(105deg, rgba(10,45,92,.88) 0%, rgba(10,45,92,.52) 45%, rgba(10,45,92,.18) 100%);
+  z-index: 2; pointer-events: none;
+}
+.hero-accent {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: linear-gradient(to bottom, var(--marine), var(--rouge)); z-index: 10;
+}
+.hero-content {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: min(54%, 600px); z-index: 5;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 0 0 clamp(24px, 5vw, 80px);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  border-left: 3px solid var(--or); color: rgba(255,255,255,.82);
+  font-size: clamp(12px, 1.2vw, 14px); font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 4px 12px; margin-bottom: 16px; width: fit-content;
+}
+.hero-content h2 {
+  font-family: 'Spectral', serif;
+  font-size: clamp(28px, 4vw, 54px); /* ← TAILLE TITRE SLIDESHOW */
+  color: var(--blanc); line-height: 1.15; font-weight: 700; margin-bottom: 14px;
+}
+.hero-content p {
+  font-size: clamp(14px, 1.4vw, 18px);
+  color: rgba(255,255,255,.8); max-width: 420px;
+  margin-bottom: 24px; font-weight: 300; line-height: 1.8;
+}
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: var(--blanc);
+  padding: 11px 24px; border: 2px solid rgba(255,255,255,.55);
+  font-weight: 600; font-size: clamp(13px, 1.2vw, 15px);
+  transition: all var(--t); white-space: nowrap;
+}
+.hero-btn:hover { background: var(--blanc); color: var(--marine); border-color: var(--blanc); }
+.slide-prev, .slide-next {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25);
+  color: rgba(255,255,255,.8); width: clamp(36px,4vw,48px); height: clamp(36px,4vw,48px);
+  font-size: clamp(18px,2vw,24px); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all var(--t);
+}
+.slide-prev { left: 14px; } .slide-next { right: 14px; }
+.slide-prev:hover, .slide-next:hover { background: rgba(255,255,255,.18); color: var(--blanc); }
+.dots { position: absolute; bottom: 18px; right: 24px; display: flex; gap: 7px; z-index: 10; }
+.dot { width: 8px; height: 8px; background: rgba(255,255,255,.3); border: none; cursor: pointer; transition: all var(--t); }
+.dot.active, .dot:hover { background: var(--or); width: 22px; }
+
+
+/* ================================================================
+   2. CHIFFRES CLÉS
+   → Modifier les chiffres dans index.html
+   → "clamp(26px,...,40px)" pour la taille des grands chiffres
+================================================================ */
+.stats-band { background: var(--marine); border-bottom: 3px solid var(--or); }
+.stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.stat-item { padding: 22px 16px; text-align: center; border-right: 1px solid rgba(255,255,255,.1); transition: background var(--t); }
+.stat-item:last-child { border-right: none; }
+.stat-item:hover { background: rgba(255,255,255,.05); }
+.stat-num { font-family: 'Spectral', serif; font-size: clamp(26px, 3.2vw, 40px); font-weight: 700; color: var(--blanc); line-height: 1; margin-bottom: 5px; }
+.stat-label { font-size: clamp(11px, 1.1vw, 13px); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.55); }
+
+
+/* ================================================================
+   3. ACTUALITÉS
+   → Titres et textes centrés
+   → "repeat(3, 1fr)" pour 3 colonnes
+================================================================ */
+.actualites-section { background: var(--blanc); padding: clamp(40px, 6vw, 80px) 0; border-bottom: 1px solid var(--ligne); }
+.actualites-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
+.actu-card {
+  background: var(--sable); border: 1px solid var(--ligne);
+  border-top: 3px solid var(--marine);
+  display: flex; flex-direction: column;
+  text-align: center;              /* ← TEXTE CENTRÉ */
+  transition: all var(--t);
+}
+.actu-card:hover { transform: translateY(-4px); box-shadow: var(--sh2); border-top-color: var(--rouge); }
+.actu-placeholder { height: 90px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: var(--marine-p); }
+.actu-body { padding: clamp(16px, 2vw, 22px); flex: 1; display: flex; flex-direction: column; align-items: center; }
+.actu-date { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rouge); margin-bottom: 8px; }
+.actu-body h3 { font-family: 'Spectral', serif; font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; color: var(--marine); margin-bottom: 10px; line-height: 1.4; }
+.actu-body p { font-size: 15px; color: var(--sub); line-height: 1.75; flex: 1; margin-bottom: 14px; font-weight: 300; }
+
+
+/* ================================================================
+   4. SERVICES — Grille de 5 cards sur fond marine
+   → "height: 180px" pour la hauteur des images
+   → "repeat(3, 1fr)" pour le nombre de colonnes
+================================================================ */
+.services-section {
+  background: var(--marine);        /* ← FOND MARINE */
+  padding: clamp(48px, 7vw, 80px) 0;
+}
+
+/* Titre et label centrés en blanc/or sur fond marine */
+.services-section .section-label { color: var(--or); justify-content: center; }
+.services-section .section-label::before { background: var(--or); }
+.services-section .section-title { color: var(--blanc); text-align: center; }
+.services-section .section-divider { background: var(--or); margin: 0 auto clamp(24px, 4vw, 38px); }
+
+/* Grille 3 colonnes */
+.srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+/* Une card service */
+.srv-card {
+  background: var(--blanc);
+  display: flex; flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 3px solid transparent;
+}
+.srv-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,.25); border-bottom-color: var(--or); }
+.srv-card--urgence { border-bottom-color: var(--rouge); }
+.srv-card--urgence:hover { border-bottom-color: var(--rouge); }
+
+/* Image de la card */
+.srv-card-img { position: relative; overflow: hidden; background: var(--marine); }
+.srv-card-img img { display: block; width: 100%; height: auto; opacity: .88; transition: opacity .4s, transform .5s; }
+.srv-card:hover .srv-card-img img { opacity: 1;  }
+
+/* Badge catégorie sur l'image */
+.srv-card-cat {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  background: var(--marine); color: var(--or);
+  font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 14px; white-space: nowrap; border-bottom: 2px solid var(--or);
+}
+
+/* Corps de la card */
+.srv-card-body { padding: 22px 20px 24px; flex: 1; display: flex; flex-direction: column; align-items: center; }
+.srv-card-body h3 { font-family: 'Spectral', serif; font-size: clamp(16px, 1.6vw, 19px); font-weight: 700; color: var(--marine); margin-bottom: 10px; line-height: 1.3; }
+.srv-card-body p { font-size: 13px; color: var(--sub); line-height: 1.7; font-weight: 300; margin-bottom: 14px; }
+
+/* Trait décoratif doré */
+.srv-card-body::after { content: ''; display: block; width: 32px; height: 2px; background: var(--or); margin: 0 auto 14px; order: 3; }
+
+/* Liste */
+.srv-card-list { list-style: none; margin: 0 0 16px; width: 100%; order: 2; }
+.srv-card-list li { font-size: 12px; color: var(--sub); padding: 5px 0; border-bottom: 1px solid var(--ligne); font-weight: 300; }
+.srv-card-list li:last-child { border-bottom: none; }
+.srv-urg-num { color: var(--rouge) !important; font-weight: 700 !important; font-size: 13px !important; letter-spacing: 1px; }
+
+/* Bouton */
+.srv-card-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--marine); padding: 8px 20px; border: 2px solid var(--marine);
+  transition: all .25s ease; margin-top: auto; order: 4;
+}
+.srv-card-btn:hover { background: var(--marine); color: var(--blanc); }
+.srv-card--urgence .srv-card-btn { border-color: var(--rouge); color: var(--rouge); }
+.srv-card--urgence .srv-card-btn:hover { background: var(--rouge); color: var(--blanc); }
+
+
+/* ================================================================
+   5. PANNEAU POCKET
+================================================================ */
+.pocket-section { background: var(--marine-pp); padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--ligne); }
+.pocket-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.pocket-mockup { display: flex; justify-content: center; }
+.pocket-mockup img { max-width: min(200px, 60%); filter: drop-shadow(0 10px 28px rgba(10,45,92,.2)); }
+.pocket-txt h2 { font-family: 'Spectral', serif; font-size: clamp(22px, 2.5vw, 34px); font-weight: 700; color: var(--marine); margin-bottom: 14px; line-height: 1.2; text-align: center; }
+.pocket-txt p { font-size: clamp(14px, 1.3vw, 16px); color: var(--sub); line-height: 1.8; margin-bottom: 10px; font-weight: 300; text-align: center; }
+.app-badges { display: flex; gap: 12px; margin: 16px 0; flex-wrap: wrap; }
+.app-badges img { height: 42px; width: auto; object-fit: contain; transition: opacity var(--t); }
+.app-badges a:hover img { opacity: .82; }
+.qr-row { display: flex; gap: 16px; margin: 14px 0; flex-wrap: wrap; }
+.qr-row img { width: 100px; height: 100px; background: var(--blanc); padding: 7px; border: 1px solid var(--ligne); }
+
+
+/* ================================================================
+   6. CONSEIL MUNICIPAL — Section générale + tableau
+   → Titres centrés
+================================================================ */
+.conseil-section { background: var(--blanc); padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--ligne); }
+.conseil-table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: clamp(13px, 1.3vw, 15px); border: 1px solid var(--ligne); display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.conseil-table thead tr { background: var(--marine); }
+.conseil-table thead th { padding: 13px 18px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.9); white-space: nowrap; }
+.conseil-table tbody tr { border-bottom: 1px solid var(--ligne); transition: background var(--t); }
+.conseil-table tbody tr:nth-child(even) { background: var(--sable); }
+.conseil-table tbody tr:hover { background: var(--marine-p); }
+.conseil-table td { padding: 12px 18px; font-weight: 300; white-space: nowrap; }
+.conseil-table td:first-child { font-weight: 600; }
+.conseil-badge { display: inline-block; padding: 3px 11px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.badge-maire      { background: var(--or);      color: var(--blanc); }
+.badge-adjoint    { background: var(--marine-p); color: var(--marine); }
+.badge-conseiller { background: var(--sable2);   color: var(--sub); }
+
+
+
+/* ================================================================
+   7. CONSEIL MUNICIPAL — Grille pyramidale élégante
+================================================================ */
+
+.conseil-grid-photo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  margin: 28px 0 36px;
+  align-self: start; 
+  height: auto;
+}
+
+/* --- PYRAMIDE ÉLÉGANTE --- */
+
+/* 1ère carte → centrée */
+.conseil-grid-photo > :nth-child(1) {
+  grid-column: 2;
+ 
+}
+
+/* 2e ligne → 2 cartes centrées */
+.conseil-grid-photo > :nth-child(2) {
+  grid-column: 1;
+}
+.conseil-grid-photo > :nth-child(3) {
+  grid-column: 3;
+}
+
+/* Le reste → normal */
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .conseil-grid-photo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 1ère carte → centrée */
+  .conseil-grid-photo > :nth-child(1) {
+    grid-column: 1 / span 2;
+  }
+
+  /* 2e + 3e → ligne suivante */
+  .conseil-grid-photo > :nth-child(2),
+  .conseil-grid-photo > :nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .conseil-grid-photo {
+    grid-template-columns: 1fr;
+  }
+
+  .conseil-grid-photo > * {
+    grid-column: auto !important;
+  }
+}
+

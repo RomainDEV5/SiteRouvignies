@@ -1,0 +1,7 @@
+/* equipe.css — Équipe municipale
+   Spécifique : ajustement pour la grille de photos d'élus */
+
+/* Grille photos plus haute sur la page équipe */
+.conseil-photo-card img {
+  height: clamp(180px, 22vw, 280px);
+}

@@ -1,0 +1,8 @@
+/* salle-des-fetes.css — Salle des fêtes
+   Spécifique : image dédiée à la salle */
+
+.page-img {
+  max-width: 100%;
+  height: clamp(220px, 30vw, 400px);
+  object-position: center 30%;
+}

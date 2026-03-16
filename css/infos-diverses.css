@@ -1,0 +1,6 @@
+/* infos-diverses.css — Informations diverses
+   Spécifique : images compactes dans grille */
+
+.page-img {
+  height: clamp(180px, 22vw, 280px);
+}

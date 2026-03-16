@@ -1,0 +1,7 @@
+/* cimetiere.css — Cimetière
+   Spécifique : image pleine largeur pour la vue aérienne */
+
+.page-img {
+  max-width: 100%;
+  height: clamp(220px, 32vw, 420px);
+}

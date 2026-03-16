@@ -1,0 +1,436 @@
+/* ================================================================
+   GLOBAL.CSS — Styles communs à TOUTES les pages du site
+   Mairie de Rouvignies — 59220
+   ================================================================
+   SOMMAIRE :
+   1. VARIABLES .......... couleurs, ombres, transitions
+   2. RESET .............. remise à zéro navigateur
+   3. BANDE TRICOLORE .... ligne bleu-blanc-rouge en haut
+   4. HEADER ............. logos + titre + sous-titre
+   5. NAVIGATION ......... barre de menu marine
+   6. FOOTER ............. pied de page 4 colonnes
+   7. UTILITAIRES ........ classes réutilisables partout
+   8. RESPONSIVE ......... mobile / tablette
+================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+
+/* ================================================================
+   1. VARIABLES
+   Pour changer une couleur sur tout le site → modifier ici.
+   Ex : changer --marine change tout le bleu d'un seul coup.
+================================================================ */
+:root {
+  --marine:    #0A2D5C;   /* bleu marine foncé — couleur principale */
+  --marine2:   #0F3D80;   /* bleu marine moyen — liens */
+  --marine-p:  #E6EDF7;   /* bleu très clair — fonds secondaires */
+  --marine-pp: #D0DDED;   /* bleu encore plus clair */
+  --rouge:     #C1272D;   /* rouge — accents, alertes, dates */
+  --rouge-p:   #FAEAEA;   /* rouge très clair */
+  --or:        #C9A84C;   /* doré — badges, décorations */
+  --or-pale:   #FFF3D0;   /* doré très clair */
+  --sable:     #F8F7F4;   /* fond principal de la page */
+  --sable2:    #EFECE6;   /* fond légèrement plus foncé */
+  --txt:       #1A1E2E;   /* texte principal */
+  --sub:       #5A607A;   /* texte secondaire (plus discret) */
+  --ligne:     #CBD3E3;   /* bordures et séparateurs */
+  --blanc:     #FFFFFF;
+  --r:   4px;
+  --r2:  8px;
+  --t:   .28s ease;
+  --sh:  0 2px 16px rgba(10,45,92,.10);
+  --sh2: 0 8px 36px rgba(10,45,92,.18);
+}
+
+
+/* ================================================================
+   2. RESET — Ne pas modifier.
+================================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 17px; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--sable);
+  color: var(--txt);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.75;
+}
+a { color: var(--marine2); text-decoration: none; transition: color var(--t); }
+a:hover { color: var(--rouge); }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+strong { font-weight: 700; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+
+/* ================================================================
+   3. BANDE TRICOLORE
+   Trait bleu-blanc-rouge en tout en haut.
+   → "height: 5px" pour changer l'épaisseur.
+================================================================ */
+.tricolore-bar {
+  height: 5px;
+  background: linear-gradient(to right,
+    var(--marine) 33.33%,
+    var(--blanc)  33.33% 66.66%,
+    var(--rouge)  66.66%);
+}
+
+
+/* ================================================================
+   4. HEADER — En-tête : [LOGO] [TITRE] [LOGO]
+   → "width/height: 110px" pour la taille des logos
+   → "padding: 0 20px" pour l'espace entre logos et titre
+   → "font-size" de h1 pour la taille du titre
+================================================================ */
+header {
+  background: var(--blanc);
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  box-shadow: 0 2px 0 var(--ligne), 0 4px 18px rgba(10,45,92,.07);
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  gap: 0;
+  min-height: 120px;       /* ← HAUTEUR DU HEADER */
+}
+.header-logos { display: flex; align-items: center; }
+.header-logos .logo {
+  width: 110px;            /* ← LARGEUR DES LOGOS */
+  height: 110px;           /* ← HAUTEUR DES LOGOS */
+  object-fit: contain;
+  transition: transform var(--t);
+  flex-shrink: 0;
+}
+.header-logos .logo:hover { transform: scale(1.06); }
+.header-brand {
+  text-align: center;
+  padding: 0 20px;         /* ← ESPACE ENTRE LOGOS ET TITRE */
+  min-width: 0;
+}
+.header-brand h1 {
+  font-family: 'Spectral', serif;
+  font-size: clamp(20px, 2.3vw, 28px); /* ← TAILLE DU TITRE */
+  color: var(--marine);
+  font-weight: 700;
+  letter-spacing: .2px;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+.header-brand .subtitle {
+  font-size: clamp(12px, 1.2vw, 14px);
+  color: var(--sub);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-brand .subtitle a { color: var(--marine2); font-weight: 600; }
+.header-brand .subtitle a:hover { color: var(--rouge); }
+
+/* Bouton hamburger (mobile uniquement) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px; height: 40px;
+  background: none;
+  border: 2px solid var(--ligne);
+  border-radius: var(--r);
+  cursor: pointer;
+  padding: 8px;
+  flex-shrink: 0;
+}
+.menu-toggle span { display: block; height: 2px; background: var(--marine); border-radius: 2px; transition: all var(--t); }
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ================================================================
+   5. NAVIGATION — Barre de menu bleue marine
+   → "padding: 13px 16px" pour l'espacement des items
+   → "font-size: 14px" pour la taille du texte
+================================================================ */
+nav { background: var(--marine); }
+.main-nav { display: flex; justify-content: center; flex-wrap: wrap; }
+.main-nav > li { position: relative; }
+.main-nav > li > a {
+  display: block;
+  padding: 13px 16px;
+  color: rgba(255,255,255,.82);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all var(--t);
+  border-bottom: 3px solid transparent;
+}
+.main-nav > li > a:hover,
+.main-nav > li > a.active {
+  color: var(--blanc);
+  border-bottom-color: var(--or);
+  background: rgba(255,255,255,.06);
+}
+.dropdown { position: relative; }
+.submenu {
+  position: absolute;
+  top: 100%; left: 0;
+  background: var(--marine);
+  min-width: 210px;
+  box-shadow: var(--sh2);
+  opacity: 0; visibility: hidden;
+  transform: translateY(-6px);
+  transition: all var(--t);
+  z-index: 300;
+  border-top: 3px solid var(--or);
+}
+.dropdown:hover .submenu, .dropdown.open .submenu {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.submenu li a {
+  display: block;
+  padding: 12px 20px;
+  color: rgba(255,255,255,.8);
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  transition: all var(--t);
+}
+.submenu li:last-child a { border-bottom: none; }
+.submenu li a:hover { background: rgba(255,255,255,.09); color: var(--blanc); padding-left: 26px; }
+
+
+/* ================================================================
+   6. FOOTER — Pied de page 4 colonnes
+================================================================ */
+footer { background: var(--marine); color: rgba(255,255,255,.75); }
+.footer-top-stripe {
+  height: 4px;
+  background: linear-gradient(to right, var(--blanc) 33.33%, var(--rouge) 33.33% 66.66%, var(--or) 66.66%);
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  max-width: 1160px; margin: 0 auto;
+  padding: clamp(32px, 5vw, 52px) 24px;
+}
+.footer-col h3 { font-family: 'Spectral', serif; font-size: 18px; color: var(--blanc); margin-bottom: 14px; font-weight: 700; }
+.footer-col p { font-size: 15px; line-height: 1.9; opacity: .65; margin-bottom: 5px; font-weight: 300; }
+.footer-col a { color: rgba(255,255,255,.55); transition: color var(--t); }
+.footer-col a:hover { color: var(--or); }
+.socials { display: flex; gap: 9px; margin-top: 12px; }
+.socials a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  font-size: 15px; color: rgba(255,255,255,.65);
+  transition: all var(--t); border-radius: var(--r);
+}
+.socials a:hover { background: var(--rouge); border-color: var(--rouge); color: white; }
+.footer-bottom {
+  text-align: center; padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  font-size: 13px; opacity: .4;
+}
+.footer-bottom p { margin: 2px 0; }
+
+/* ================================================================
+   ANIMATIONS FOOTER — apparition au scroll
+   Les colonnes montent en fondu quand le footer devient visible.
+================================================================ */
+
+/* État initial : colonnes invisibles et décalées vers le bas */
+.footer-col {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: footerFadeUp .6s ease forwards;
+}
+
+/* Délais échelonnés pour chaque colonne */
+.footer-col:nth-child(1) { animation-delay: .1s; }
+.footer-col:nth-child(2) { animation-delay: .22s; }
+.footer-col:nth-child(3) { animation-delay: .34s; }
+.footer-col:nth-child(4) { animation-delay: .46s; }
+
+@keyframes footerFadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Liens footer : soulignement animé au survol */
+.footer-col a {
+  position: relative;
+  color: rgba(255,255,255,.55);
+  transition: color var(--t);
+}
+.footer-col a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--or);
+  transition: width .3s ease;
+}
+.footer-col a:hover { color: var(--or); }
+.footer-col a:hover::after { width: 100%; }
+
+/* Titre footer : barre dorée animée à gauche au hover */
+.footer-col h3 {
+  position: relative;
+  padding-left: 0;
+  transition: padding-left .3s ease;
+}
+.footer-col h3::before {
+  content: '';
+  position: absolute;
+  left: -14px; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 18px;
+  background: var(--or);
+  transition: width .3s ease;
+}
+.footer-col:hover h3 { padding-left: 10px; }
+.footer-col:hover h3::before { width: 3px; }
+
+/* Barre tricolore du footer : animation shimmer */
+.footer-top-stripe {
+  height: 4px;
+  background: linear-gradient(to right, var(--blanc) 33.33%, var(--rouge) 33.33% 66.66%, var(--or) 66.66%);
+  background-size: 200% 100%;
+  animation: stripeShimmer 3s ease infinite;
+}
+@keyframes stripeShimmer {
+  0%   { background-position: 0% 0; }
+  50%  { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
+}
+
+/* Icônes réseaux sociaux : rotation au survol */
+.socials a {
+  transition: background var(--t), border-color var(--t), color var(--t), transform .3s ease;
+}
+.socials a:hover {
+  background: var(--rouge);
+  border-color: var(--rouge);
+  color: white;
+  transform: rotate(8deg) scale(1.15);
+}
+
+
+/* ================================================================
+   7. UTILITAIRES — Classes réutilisables sur toutes les pages
+================================================================ */
+
+/* Petite étiquette colorée (ex: "VIE LOCALE") — centrée */
+.section-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--rouge); margin-bottom: 8px;
+}
+.section-label::before { content: ''; width: 3px; height: 18px; background: var(--rouge); flex-shrink: 0; }
+
+/* Grand titre de section — centré */
+.section-title {
+  font-family: 'Spectral', serif;
+  font-size: clamp(26px, 3.8vw, 42px); /* ← TAILLE DES GRANDS TITRES */
+  font-weight: 700; color: var(--marine);
+  margin-bottom: 12px; line-height: 1.2;
+  text-align: center;
+}
+
+/* Trait doré sous le titre — centré */
+.section-divider {
+  width: 36px; height: 3px;
+  background: var(--or);
+  margin: 0 auto clamp(24px, 4vw, 38px);
+}
+
+/* Lien "Lire la suite →" */
+.btn-lire {
+  font-size: 15px; font-weight: 600; color: var(--marine);
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: gap var(--t), color var(--t);
+  justify-content: center;
+}
+.btn-lire:hover { gap: 9px; color: var(--rouge); }
+
+/* Lien flèche */
+.btn-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 15px; font-weight: 600; color: var(--marine2);
+  transition: gap var(--t), color var(--t); margin-top: 8px;
+}
+.btn-link:hover { gap: 10px; color: var(--rouge); }
+
+/* Bouton plein */
+.btn-primary {
+  display: inline-block; background: var(--marine); color: var(--blanc);
+  padding: 12px 26px; font-weight: 600; font-size: clamp(14px, 1.3vw, 16px);
+  margin-top: 14px; transition: all var(--t);
+}
+.btn-primary:hover { background: var(--marine2); transform: translateY(-2px); box-shadow: var(--sh2); color: var(--blanc); }
+
+/* Étiquette bloc */
+.bloc-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--rouge); margin-bottom: 12px;
+}
+.bloc-label::before { content: ''; width: 3px; height: 14px; background: var(--rouge); flex-shrink: 0; }
+
+/* Animations d'apparition */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up   { animation: fadeUp .5s ease both; }
+.fade-up-1 { animation-delay: .06s; }
+.fade-up-2 { animation-delay: .13s; }
+.fade-up-3 { animation-delay: .20s; }
+
+
+/* ================================================================
+   8. RESPONSIVE GLOBAL
+================================================================ */
+@media (max-width: 1200px) { .footer-container { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 768px) {
+  .header-top { padding: 8px 16px; min-height: 80px; }
+  .header-logos .logo { width: 70px; height: 70px; }
+  .header-brand { padding: 0 12px; }
+  .header-brand h1 { font-size: 16px; }
+  .header-brand .subtitle { font-size: 11px; white-space: normal; }
+  .menu-toggle { display: flex; }
+  nav { position: relative; }
+  .main-nav {
+    display: none; flex-direction: column; align-items: stretch;
+    background: var(--marine); border-top: 1px solid rgba(255,255,255,.1);
+    max-height: 80vh; overflow-y: auto;
+  }
+  .main-nav.open { display: flex; }
+  .main-nav > li > a { padding: 15px 20px; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,.08); border-left: 4px solid transparent; }
+  .main-nav > li > a.active, .main-nav > li > a:hover { border-left-color: var(--or); background: rgba(255,255,255,.06); color: var(--blanc); }
+  .dropdown .submenu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border-top: none; border-left: 4px solid rgba(255,255,255,.2); margin-left: 24px; display: none; min-width: unset; }
+  .dropdown.open .submenu { display: block; }
+  .submenu li a { padding: 13px 18px; font-size: 15px; }
+  .footer-container { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .section-title { font-size: 26px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 14px; }
+  .header-top { min-height: 56px; }
+  .header-brand h1 { font-size: 15px; }
+  .header-brand .subtitle { display: none; }
+  .footer-container { grid-template-columns: 1fr; gap: 20px; }
+  .footer-bottom { font-size: 12px; }
+  .section-title { font-size: 22px; }
+  .btn-primary { width: 100%; text-align: center; }
+}
